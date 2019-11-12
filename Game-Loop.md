@@ -1,15 +1,20 @@
 ```lua
 while game is running
-    current_time = currentTime
-    delta_time = current_time - last_time
+    realDeltaTime = time since last frame
+    gameDeltaTime = realDeltaTime * gameTimeFactor
 
     update inputs
-    update game world with delta_time
-      update game object controlled by player
-      update physics
-    update graphics
-    update audio
 
-    last_time = current_time
+    -- update game world
+    foreach updateable object in GameWorld.updateableObjects
+      update object with gameDeltaTime
+    end
+
+    -- update graphics
+    foreach visible object in GameWorld.visibleObjects
+      draw object
+    end
+
+    update audio
 end
 ```
