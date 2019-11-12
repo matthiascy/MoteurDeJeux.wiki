@@ -1,0 +1,3 @@
+- updated and drawn (movable)
+- drawn but never updated (static)
+- updated but never drawn (trigger)
