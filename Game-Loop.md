@@ -1,20 +1,42 @@
+Game loop is defined inside of class  `GameApp` under `src/Engine/GameFramework`.
+
 ```lua
 while game is running
-    realDeltaTime = time since last frame
-    gameDeltaTime = realDeltaTime * gameTimeFactor
+    currentTime = elapsed time since game begin
+    fps = frames / (currentTime - startTime)
+    frameTime = currentTime - lastTime
+    lastTime = currentTime
 
-    update inputs
+    inputSystem.preUpdate(frameTime)
+    renderSystem.preUpdate(frameTime)
+    behaviorSystem.preUpdate(frameTime)
+    physicsSystem.preUpdate(frameTime)
+    animationSystem.preUpdate(frameTime)
 
-    -- update game world
-    foreach updateable object in GameWorld.updateableObjects
-      update object with gameDeltaTime
-    end
+    inputSystem.update(frameTime)
+    behaviorSystem.update(frameTime)
+    physicsSystem.update(frameTime)
+    animationSystem.update(frameTime)
+    
+    while (frameTime > 0.0) {
+        float deltaTime = min(frameTime, fixedDelta)
+        inputSystem->fixedUpdate(deltaTime);
+        physicsSystem->fixedUpdate(deltaTime);
+        behaviorSystem->fixedUpdate(deltaTime);
+        frameTime -= deltaTime
+    }
 
-    -- update graphics
-    foreach visible object in GameWorld.visibleObjects
-      draw object
-    end
+    renderSystem->update(frameTime)
 
-    update audio
+    renderSystem->postUpdate(frameTime)
+    inputSystem->postUpdate(frameTime)
+    physicsSystem->postUpdate(frameTime)
+    behaviorSystem->postUpdate(frameTime)
+    animationSystem->postUpdate(frameTime)    
+    
+    frames++
+    
+    window repaint
+    Qt process events
 end
 ```
