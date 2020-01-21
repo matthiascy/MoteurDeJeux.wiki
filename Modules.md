@@ -54,6 +54,12 @@ We have organized all header files into `/Public/` folder, all source files into
 
 - PhysicsWorld: [Engine/Physics/Public/PhysicsWorld.hpp](https://github.com/matthiascy/MoteurDeJeux/blob/master/src/Engine/Physics/Public/PhysicsWorld.hpp)
 
+- PhysicsDebugDraw: [Engine/Physics/Public/PhysicsDebugDraw.hpp](https://github.com/matthiascy/MoteurDeJeux/blob/master/src/Engine/Physics/Public/PhysicsDebugDraw.hpp)
+
+- CollisionShape: [Engine/Physics/Public/CollisionShape.hpp](https://github.com/matthiascy/MoteurDeJeux/blob/master/src/Engine/Physics/Public/CollisionShape.hpp)
+
+- Constraint: [Engine/Physics/Public/Constraint.hpp](https://github.com/matthiascy/MoteurDeJeux/blob/master/src/Engine/Physics/Public/Constraint.hpp)
+
 - Systems
   - [Engine/GameFramework/Public/Systems/PhysicsSystem.hpp](https://github.com/matthiascy/MoteurDeJeux/blob/master/src/Engine/GameFramework/Public/Systems/PhysicsSystem.hpp)
 
