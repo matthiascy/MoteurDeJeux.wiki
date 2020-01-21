@@ -10,5 +10,12 @@ To build EphemeralEngine, we recommend build the project outside the source tree
 
 `mkdir your-building-directory`
 
-`cmake ..`  will start a process ending with a line saying
+Execute `cmake ..`  will start a process ending with a line saying
 
+> -- Build files have been written to: ...
+
+If this is not the case, read the error messages, they may give you the required information to fix. Often the cmake can't find the Qt components packages. You could fix it either by add Qt installation path to system PATH variable or specify the *CMAKE_PREFIX_PATH* to tell CMake where to search the Qt cmake files.
+
+`cmake -DCMAKE_PREFIX_PATH=/path/to/Qt/installation ..`
+
+After the project been compiled, you can run the *Homeland* samples under `Build/Debug/Binary/` or `Build/Release/Binary/`
