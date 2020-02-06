@@ -7,6 +7,7 @@ Welcome to the **MoteurDeJeux.EphemeralEngine** wiki!
 ## Getting started
 
 - [Building & Compiling](Compiling)
+- [Game Loop](GameLoop)
 - [Modules](Modules)
 
 ## How to
